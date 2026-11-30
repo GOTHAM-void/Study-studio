@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Study Studio — Universal AI-Style Exam Prep (PDF, PPTX, Image &amp; Notes)</title>
+<title>Study Studio — Personal AI Exam Tutor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -194,16 +194,21 @@
     flex-shrink: 0;
   }
   .topbar-left { display: flex; align-items: center; gap: 10px; }
-  .brand-name { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
-  .brand-pill {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 99px;
-    background: var(--pill);
-    color: var(--ink-2);
+
+  .flask-logo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s;
   }
+  .flask-logo-btn:hover { background: var(--pill); }
 
   /* Scrollable Center Stage */
   .stage {
@@ -215,10 +220,11 @@
   }
 
   .center-home {
-    max-width: 780px;
+    max-width: 760px;
     width: 100%;
     margin: auto;
-    padding: 16px 0 32px;
+    padding: 24px 0 40px;
+    text-align: center;
   }
 
   .greeting {
@@ -226,23 +232,18 @@
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.18;
-    margin-bottom: 8px;
+    margin-bottom: 24px;
     color: var(--ink);
-  }
-  .greeting-sub {
-    font-size: 17px;
-    color: var(--ink-3);
-    margin-bottom: 28px;
   }
 
   /* Suggestion Chips */
-  .chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; justify-content: center; }
+  .chips-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .sugg-chip {
     background: var(--pill);
     color: var(--ink-2);
     border: 1px solid var(--border);
     border-radius: 99px;
-    padding: 8px 15px;
+    padding: 9px 16px;
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
@@ -298,10 +299,10 @@
   }
   .attach-remove:hover { color: var(--red); }
 
-  .composer-row { display: flex; align-items: flex-end; gap: 8px; }
+  .composer-row { display: flex; align-items: flex-end; gap: 6px; }
 
   .plus-wrap { position: relative; }
-  .plus-btn {
+  .tool-circle-btn {
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -312,10 +313,20 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background 0.15s, color 0.15s;
     flex-shrink: 0;
   }
-  .plus-btn:hover { background: var(--pill-hover); color: var(--ink); }
+  .tool-circle-btn:hover { background: var(--pill-hover); color: var(--ink); }
+  .tool-circle-btn.listening {
+    background: var(--red-soft);
+    color: var(--red);
+    animation: pulseMic 1.2s infinite;
+  }
+  @keyframes pulseMic {
+    0% { box-shadow: 0 0 0 0 rgba(179, 38, 30, 0.35); }
+    70% { box-shadow: 0 0 0 8px rgba(179, 38, 30, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(179, 38, 30, 0); }
+  }
 
   .plus-menu {
     display: none;
@@ -382,17 +393,10 @@
   .send-btn:hover { opacity: 0.9; }
   .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  .composer-hint {
-    text-align: center;
-    font-size: 11.5px;
-    color: var(--ink-3);
-    margin-top: 8px;
-  }
-
   /* Active Study Session View */
   .session-view {
     display: none;
-    max-width: 860px;
+    max-width: 880px;
     width: 100%;
     margin: 0 auto;
   }
@@ -410,7 +414,8 @@
   }
   .mode-tabs {
     display: flex;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 5px;
     background: var(--pill);
     padding: 4px;
     border-radius: 99px;
@@ -525,6 +530,24 @@
   }
   .fc-back { transform: rotateY(180deg); background: var(--pill); border-color: var(--accent); }
 
+  /* Tutor Response Cards */
+  .tutor-msg {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .tutor-q-box {
+    background: var(--pill);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--accent);
+  }
+  .tutor-points { padding-left: 18px; margin: 8px 0; font-size: 13.5px; color: var(--ink-2); }
+  .tutor-points li { margin-bottom: 4px; }
+
   .status-banner {
     display: none;
     max-width: 780px;
@@ -576,22 +599,30 @@
 
   <!-- MAIN WORKSPACE -->
   <div class="main">
+    <!-- CLEAN TOPBAR: ONLY HAMBURGER + SKETCHED FLASK LOGO -->
     <header class="topbar">
       <div class="topbar-left">
         <button class="icon-btn" id="menuBtn" aria-label="Open menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
-        <span class="brand-name">Study Studio</span>
-        <span class="brand-pill" id="topStatusPill">Any Subject • PDF / PPTX / Image</span>
+        <button class="flask-logo-btn" id="homeLogoBtn" aria-label="Study Studio Home" title="Study Studio">
+          <!-- Clean Hand-Sketched Conical Flask SVG -->
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.5 4.5h7"/>
+            <path d="M11.5 4.5v5.6L5.8 20.6a2.3 2.3 0 0 0 2 3.4h12.4a2.3 2.3 0 0 0 2-3.4L16.5 10.1V4.5"/>
+            <path d="M8.1 17.2c2.2-.9 4 .8 6 0s3.7-.7 5.8.2" stroke-dasharray="1.5 2"/>
+            <circle cx="12.5" cy="20.2" r="0.9" fill="currentColor" stroke="none"/>
+            <circle cx="16.2" cy="19.5" r="0.7" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
       </div>
-      <div id="topActions"></div>
+      <div></div>
     </header>
 
     <div class="stage" id="stage">
-      <!-- HOME / STARTING DASHBOARD -->
+      <!-- CLEAN HOME / STARTING DASHBOARD -->
       <div class="center-home" id="homeView">
         <div class="greeting">Ready for your exam?</div>
-        <div class="greeting-sub">Paste your notes, upload a PDF, PPTX, or paste an image below — I'll generate an adaptive quiz, analyze weak spots, and build trick flashcards.</div>
         <div class="chips-row">
           <button class="sugg-chip" data-sample="chemistry">Try Chemistry Ch. 4 Bonding</button>
           <button class="sugg-chip" data-sample="physics">Try Physics Laws of Motion</button>
@@ -611,6 +642,7 @@
             <button class="mode-tab active" data-tab="quiz">Adaptive Quiz</button>
             <button class="mode-tab" data-tab="analysis">Weakness &amp; Results</button>
             <button class="mode-tab" data-tab="cards">Trick Flashcards</button>
+            <button class="mode-tab" data-tab="tutor">Tutor Answers</button>
           </div>
         </div>
 
@@ -696,46 +728,64 @@
             <div id="tricksList"></div>
           </div>
         </div>
+
+        <!-- TAB 4: PERSONAL AI TUTOR ANSWERS (5-MARK / 3-MARK / EXPLAIN) -->
+        <div class="subview" id="tab-tutor">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+              <div>
+                <h3 style="font-size:17px;">Personal Exam Tutor</h3>
+                <div style="font-size:12.5px; color:var(--ink-3);">Ask for 5-mark answers, 3-mark derivations, summaries, or quick tricks below.</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-sm" data-tutor-ask="Give me 5 mark questions and full board answers">5-Mark Q&amp;A</button>
+                <button class="btn btn-sm" data-tutor-ask="Give me 3 mark questions and answers">3-Mark Q&amp;A</button>
+                <button class="btn btn-sm" data-tutor-ask="Give me a quick cheat sheet and exam tips">Cheat Sheet</button>
+              </div>
+            </div>
+            <div id="tutorFeed"></div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- STATUS BANNER FOR PDF/PPTX/OCR EXTRACTION -->
+    <!-- STATUS BANNER -->
     <div class="status-banner" id="statusBanner"></div>
 
-    <!-- SINGLE GEMINI-STYLE PROMPT BAR WITH + UPLOAD MENU -->
+    <!-- SINGLE GEMINI-STYLE PROMPT BAR WITH + AND MIC -->
     <div class="composer-wrap">
       <div class="composer">
         <div class="attach-tray" id="attachTray"></div>
         <div class="composer-row">
           <div class="plus-wrap">
-            <button class="plus-btn" id="plusBtn" aria-label="Add files or images" title="Attach PDF, PPTX, Image, or Text">
+            <button class="tool-circle-btn" id="plusBtn" aria-label="Add files or images" title="Attach PDF, PPTX, Image, or Text">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </button>
             <div class="plus-menu" id="plusMenu">
-              <button class="plus-opt" data-accept=".pdf">
-                <span>PDF Document (.pdf)</span>
-              </button>
-              <button class="plus-opt" data-accept=".pptx">
-                <span>PowerPoint Slides (.pptx)</span>
-              </button>
-              <button class="plus-opt" data-accept="image/*">
-                <span>Image / Photo (OCR)</span>
-              </button>
-              <button class="plus-opt" data-accept=".txt,.md,.csv">
-                <span>Text / Markdown (.txt, .md)</span>
-              </button>
+              <button class="plus-opt" data-accept=".pdf"><span>PDF Document (.pdf)</span></button>
+              <button class="plus-opt" data-accept=".pptx"><span>PowerPoint Slides (.pptx)</span></button>
+              <button class="plus-opt" data-accept="image/*"><span>Image / Photo (OCR)</span></button>
+              <button class="plus-opt" data-accept=".txt,.md,.csv"><span>Text / Markdown (.txt, .md)</span></button>
             </div>
             <input type="file" id="hiddenFileInput" multiple style="display:none;" />
           </div>
 
-          <textarea class="prompt-input" id="promptInput" rows="1" placeholder="Paste notes, drop PDF / PPTX / images (or Ctrl+V an image), or type a command..."></textarea>
+          <textarea class="prompt-input" id="promptInput" rows="1" placeholder="Paste notes, attach PDF/PPTX/images, or ask your tutor (e.g. 'Give me 5 mark answers')..."></textarea>
 
-          <button class="send-btn" id="sendBtn" aria-label="Build study session">
+          <button class="tool-circle-btn" id="micBtn" aria-label="Voice input" title="Speak instructions or notes">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="11" rx="3"/>
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+              <line x1="8" y1="22" x2="16" y2="22"/>
+            </svg>
+          </button>
+
+          <button class="send-btn" id="sendBtn" aria-label="Send">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
           </button>
         </div>
       </div>
-      <div class="composer-hint">Supports real in-browser PDF, PPTX slide extraction, Image OCR (Ctrl+V paste supported), and raw text notes.</div>
     </div>
   </div>
 </div>
@@ -791,9 +841,8 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     }
   };
 
-  /* ==================== FILE EXTRACTORS (PDF, PPTX, IMAGE OCR, TEXT) ==================== */
-  let pendingFiles = []; // { id, name, type, thumbUrl, file }
-
+  /* ==================== FILE EXTRACTORS ==================== */
+  let pendingFiles = [];
   const statusBanner = document.getElementById('statusBanner');
   function setStatus(msg) {
     if (!msg) { statusBanner.classList.remove('show'); return; }
@@ -821,30 +870,22 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     if (!window.JSZip) throw new Error('PPTX reader library still loading');
     setStatus(`Extracting slides from "${file.name}"...`);
     const zip = await JSZip.loadAsync(file);
-    const slideFiles = Object.keys(zip.files).filter(k => /^ppt\/slides\/slide\d+\.xml$/i.test(k)).sort((a, b) => {
-      return Number(a.match(/(\d+)/)[1]) - Number(b.match(/(\d+)/)[1]);
-    });
+    const slideFiles = Object.keys(zip.files).filter(k => /^ppt\/slides\/slide\d+\.xml$/i.test(k)).sort((a, b) => Number(a.match(/(\d+)/)[1]) - Number(b.match(/(\d+)/)[1]));
     let out = '';
     for (let i = 0; i < slideFiles.length; i++) {
       const xml = await zip.files[slideFiles[i]].async('text');
       const doc = new DOMParser().parseFromString(xml, 'application/xml');
       const texts = Array.from(doc.getElementsByTagName('a:t')).map(n => n.textContent.trim()).filter(Boolean);
-      if (texts.length) {
-        out += `# Slide ${i + 1}: ${texts[0].slice(0, 46)}\n` + texts.slice(1).join('\n') + '\n';
-      }
+      if (texts.length) out += `# Slide ${i + 1}: ${texts[0].slice(0, 46)}\n` + texts.slice(1).join('\n') + '\n';
     }
     return out;
   }
 
   async function extractImageOCR(file) {
     if (!window.Tesseract) return '';
-    setStatus(`Scanning image "${file.name}" with OCR (this may take a few seconds)...`);
+    setStatus(`Scanning image "${file.name}" with OCR...`);
     const res = await Tesseract.recognize(file, 'eng', {
-      logger: m => {
-        if (m.status === 'recognizing text') {
-          setStatus(`Reading text from "${file.name}" — ${Math.round(m.progress * 100)}%`);
-        }
-      }
+      logger: m => { if (m.status === 'recognizing text') setStatus(`Reading "${file.name}" — ${Math.round(m.progress * 100)}%`); }
     });
     return `# Image: ${file.name}\n${res.data.text || ''}\n`;
   }
@@ -856,7 +897,7 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     const eq = body.match(/([A-Za-z0-9_^()/*+\-\s]{2,34}\s*=\s*[A-Za-z0-9_^()/*+\-.\s√π]{2,34})/);
     if (eq) return `Formula Hook: Write "${eq[1].trim()}" 3 times from memory & verify units.`;
     const words = body.replace(/[^A-Za-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 5).slice(0, 3);
-    return words.length ? `Keyword Hook for "${term}": Connect it instantly to → ${words.join(' • ')}.` : `Recall Tip: State "${term}" aloud without looking.`;
+    return words.length ? `Keyword Hook for "${term}": Connect it to → ${words.join(' • ')}.` : `Recall Tip: State "${term}" aloud without looking.`;
   }
 
   function parseNotes(rawText, fallbackTitle) {
@@ -866,11 +907,7 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     const topics = new Set();
 
     lines.forEach((line, idx) => {
-      if (/^#{1,4}\s+/.test(line)) {
-        curTopic = line.replace(/^#{1,4}\s+/, '').trim().slice(0, 48);
-        topics.add(curTopic);
-        return;
-      }
+      if (/^#{1,4}\s+/.test(line)) { curTopic = line.replace(/^#{1,4}\s+/, '').trim().slice(0, 48); topics.add(curTopic); return; }
       const clean = line.replace(/^[-*•\d.)]+\s*/, '').trim();
       if (clean.length < 10) return;
 
@@ -879,11 +916,7 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
       const dm = clean.match(/^(.{3,50}?)\s+[–—-]\s+(.+)$/);
       if (ci > 2 && ci < 58) { term = clean.slice(0, ci).trim(); body = clean.slice(ci + 1).trim(); }
       else if (dm) { term = dm[1].trim(); body = dm[2].trim(); }
-      else {
-        const w = clean.split(/\s+/);
-        term = w.slice(0, Math.min(4, w.length)).join(' ');
-        body = clean;
-      }
+      else { const w = clean.split(/\s+/); term = w.slice(0, Math.min(4, w.length)).join(' '); body = clean; }
       if (body.length < 5) return;
       topics.add(curTopic);
       items.push({ id: `it_${idx}`, topic: curTopic, term, body, trick: synthesizeTrick(term, body) });
@@ -894,12 +927,108 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     (tList.length ? tList : ['Key Concepts']).forEach(t => tStats[t] = { right: 0, total: 0, level: 1, streak: 0 });
     return {
       id: 'sess_' + Date.now().toString(36),
-      title: fallbackTitle || (tList[0] ? `${tList[0]} Study Pack` : 'Untitled Study Session'),
+      title: fallbackTitle || (tList[0] ? `${tList[0]} Study Pack` : 'Study Session'),
       topics: tList.length ? tList : ['Key Concepts'],
       items,
+      tutorLog: [],
       stats: { round: 1, solved: 0, right: 0, streak: 0, bestStreak: 0, tStats, recentMissed: [] }
     };
   }
+
+  /* ==================== PERSONAL AI TUTOR INSTRUCTION ROUTER ==================== */
+  function detectInstruction(text) {
+    const low = text.toLowerCase();
+    const markMatch = low.match(/(\d+)\s*[-\s]?mark/);
+    const isAsk = /\b(give|write|explain|summarize|summary|cheat\s*sheet|tips|tricks|answer|question|solve|important|board|make\s+it|edit|harder|easier)\b/.test(low) || text.trim().endsWith('?');
+    return { isInstruction: isAsk || Boolean(markMatch), marks: markMatch ? Number(markMatch[1]) : null, low };
+  }
+
+  function generateTutorResponse(sess, instructionText) {
+    const info = detectInstruction(instructionText);
+    const items = sess.items;
+    const topics = sess.topics;
+    let heading = 'Personal Tutor Guide';
+    let blocks = [];
+
+    if (info.marks === 5 || info.low.includes('5 mark') || info.low.includes('long answer')) {
+      heading = '5-Mark Board Exam Questions & Full Model Answers';
+      topics.slice(0, 3).forEach((t, idx) => {
+        const tItems = items.filter(x => x.topic === t);
+        const used = tItems.length ? tItems : items.slice(0, 4);
+        blocks.push({
+          q: `Q${idx + 1} (5 Marks) — Explain ${t} in detail with key rules, formulas, and examples.`,
+          pts: used.map(it => `<strong>${it.term}:</strong> ${it.body}`),
+          tip: `Examiner Tip: Underline key terms (${used.slice(0, 2).map(u => u.term).join(', ')}) and box any formula for full 5/5 marks.`
+        });
+      });
+    } else if (info.marks === 3 || info.marks === 2 || info.low.includes('3 mark') || info.low.includes('2 mark') || info.low.includes('short answer')) {
+      const m = info.marks || 3;
+      heading = `${m}-Mark Short Answer Questions & Scoring Points`;
+      items.slice(0, 5).forEach((it, idx) => {
+        blocks.push({
+          q: `Q${idx + 1} (${m} Marks) — Write a concise note on ${it.term}.`,
+          pts: [it.body, `<em>Scoring Anchor:</em> ${it.trick}`],
+          tip: `Write ${m} crisp bullet points — avoid long paragraphs.`
+        });
+      });
+    } else if (info.low.includes('cheat') || info.low.includes('tip') || info.low.includes('trick') || info.low.includes('summar')) {
+      heading = 'High-Yield Cheat Sheet & Topper Tricks';
+      topics.forEach(t => {
+        const tItems = items.filter(x => x.topic === t);
+        blocks.push({
+          q: `${t} — Fast Revision`,
+          pts: tItems.map(it => `<strong>${it.term}:</strong> ${it.trick}`),
+          tip: `Review these ${tItems.length} hooks 15 minutes before entering the exam hall.`
+        });
+      });
+    } else {
+      // Targeted keyword search or general explanation
+      const words = info.low.replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 3);
+      const matched = items.filter(it => words.some(w => (it.term + ' ' + it.body + ' ' + it.topic).toLowerCase().includes(w)));
+      const show = matched.length ? matched : items.slice(0, 5);
+      heading = matched.length ? `Focused Tutor Answer (${matched.length} matching concepts)` : 'Complete Topic Breakdown & Exam Strategy';
+      blocks = show.map((it, idx) => ({
+        q: `${idx + 1}. ${it.term} (${it.topic})`,
+        pts: [it.body, `<strong>Memory Trick:</strong> ${it.trick}`],
+        tip: 'Practice writing this once without looking, then test yourself in the Adaptive Quiz tab.'
+      }));
+    }
+
+    if (!sess.tutorLog) sess.tutorLog = [];
+    sess.tutorLog.unshift({ prompt: instructionText, heading, blocks });
+    saveSessions();
+  }
+
+  function renderTutor() {
+    const feed = document.getElementById('tutorFeed');
+    if (!activeSess) return;
+    if (!activeSess.tutorLog || !activeSess.tutorLog.length) {
+      generateTutorResponse(activeSess, 'Give me a quick cheat sheet and exam tips');
+    }
+    feed.innerHTML = activeSess.tutorLog.map(entry => `
+      <div class="tutor-msg">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <span class="tag tag-blue">Prompt: "${entry.prompt.slice(0, 60)}"</span>
+          <strong style="font-size:15px;">${entry.heading}</strong>
+        </div>
+        ${entry.blocks.map(b => `
+          <div class="tutor-q-box">
+            <div style="font-weight:600; font-size:14.5px; margin-bottom:6px;">${b.q}</div>
+            <ul class="tutor-points">${b.pts.map(p => `<li>${p}</li>`).join('')}</ul>
+            <div style="font-size:12.5px; color:var(--green); font-weight:600; margin-top:4px;">${b.tip}</div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  document.querySelectorAll('[data-tutor-ask]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!activeSess) return;
+      generateTutorResponse(activeSess, btn.dataset.tutorAsk);
+      renderTutor();
+    });
+  });
 
   /* ==================== ADAPTIVE INFINITE QUESTION ENGINE ==================== */
   let recentKeys = [];
@@ -974,7 +1103,7 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     renderSidebarHistory();
   }
 
-  /* ==================== UI: SIDEBAR, THEME, ATTACHMENTS ==================== */
+  /* ==================== UI: SIDEBAR, THEME, MIC, ATTACHMENTS ==================== */
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('backdrop');
   function toggleSidebar() {
@@ -995,6 +1124,16 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     try { localStorage.setItem('gemini_study_theme', dark ? 'dark' : 'light'); } catch (e) {}
   });
 
+  function goHome() {
+    activeSess = null;
+    document.getElementById('homeView').style.display = 'block';
+    document.getElementById('sessionView').classList.remove('active');
+    renderSidebarHistory();
+    document.getElementById('promptInput').focus();
+  }
+  document.getElementById('newSessionBtn').addEventListener('click', goHome);
+  document.getElementById('homeLogoBtn').addEventListener('click', goHome);
+
   function renderSidebarHistory() {
     const ul = document.getElementById('historyList');
     if (!sessions.length) {
@@ -1009,26 +1148,15 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
       </li>`;
     }).join('');
     ul.querySelectorAll('.hist-item').forEach(li => li.addEventListener('click', () => {
-      openSession(sessions[Number(li.dataset.i)]);
+      openSession(sessions[Number(li.dataset.i)], 'quiz');
       if (window.innerWidth <= 820) { sidebar.classList.remove('open'); backdrop.classList.remove('open'); }
     }));
   }
 
-  document.getElementById('newSessionBtn').addEventListener('click', () => {
-    activeSess = null;
-    document.getElementById('homeView').style.display = 'block';
-    document.getElementById('sessionView').classList.remove('active');
-    renderSidebarHistory();
-    document.getElementById('promptInput').focus();
-  });
-
   // Plus Menu & File Picker
   const plusMenu = document.getElementById('plusMenu');
   const hiddenInput = document.getElementById('hiddenFileInput');
-  document.getElementById('plusBtn').addEventListener('click', (e) => {
-    e.stopPropagation();
-    plusMenu.classList.toggle('open');
-  });
+  document.getElementById('plusBtn').addEventListener('click', (e) => { e.stopPropagation(); plusMenu.classList.toggle('open'); });
   document.addEventListener('click', () => plusMenu.classList.remove('open'));
   plusMenu.querySelectorAll('.plus-opt').forEach(opt => {
     opt.addEventListener('click', (e) => {
@@ -1051,26 +1179,15 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     });
     renderAttachTray();
   }
+  hiddenInput.addEventListener('change', (e) => { if (e.target.files.length) addFilesToTray(e.target.files); hiddenInput.value = ''; });
 
-  hiddenInput.addEventListener('change', (e) => {
-    if (e.target.files.length) addFilesToTray(e.target.files);
-    hiddenInput.value = '';
-  });
-
-  // Support Ctrl+V image paste directly in the prompt bar!
   const promptInput = document.getElementById('promptInput');
   promptInput.addEventListener('paste', (e) => {
     const items = (e.clipboardData || {}).items || [];
     const imgs = [];
-    for (const it of items) {
-      if (it.type && it.type.startsWith('image/')) {
-        const f = it.getAsFile();
-        if (f) imgs.push(f);
-      }
-    }
+    for (const it of items) { if (it.type && it.type.startsWith('image/')) { const f = it.getAsFile(); if (f) imgs.push(f); } }
     if (imgs.length) addFilesToTray(imgs);
   });
-
   promptInput.addEventListener('input', () => {
     promptInput.style.height = 'auto';
     promptInput.style.height = Math.min(160, promptInput.scrollHeight) + 'px';
@@ -1091,40 +1208,75 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     }));
   }
 
-  /* ==================== SUBMIT / BUILD ENGINE FROM PROMPT BAR ==================== */
+  /* ==================== VOICE MICROPHONE (WEB SPEECH API) ==================== */
+  const micBtn = document.getElementById('micBtn');
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null, isListening = false;
+  if (SpeechRec) {
+    recognition = new SpeechRec();
+    recognition.lang = 'en-IN';
+    recognition.interimResults = true;
+    recognition.continuous = false;
+    recognition.onresult = (event) => {
+      let transcript = '';
+      for (let i = 0; i < event.results.length; i++) transcript += event.results[i][0].transcript;
+      promptInput.value = transcript;
+      promptInput.style.height = 'auto';
+      promptInput.style.height = Math.min(160, promptInput.scrollHeight) + 'px';
+    };
+    recognition.onend = () => { isListening = false; micBtn.classList.remove('listening'); setStatus(''); };
+    recognition.onerror = () => { isListening = false; micBtn.classList.remove('listening'); setStatus('Microphone permission denied or unavailable.'); };
+  }
+  micBtn.addEventListener('click', () => {
+    if (!recognition) { setStatus('Voice input is not supported in this browser — type or paste your request instead.'); return; }
+    if (isListening) { recognition.stop(); }
+    else {
+      isListening = true;
+      micBtn.classList.add('listening');
+      setStatus('Listening... Speak your notes or instructions (e.g., "Give me 5 mark answers").');
+      recognition.start();
+    }
+  });
+
+  /* ==================== SUBMIT / SMART TUTOR & QUIZ ROUTER ==================== */
   async function handleSend() {
     const typed = promptInput.value.trim();
     if (!typed && !pendingFiles.length) return;
 
-    // Quick in-session chat commands
-    if (activeSess && !pendingFiles.length && typed.length < 30) {
-      const low = typed.toLowerCase();
-      if (low.includes('weak') || low.includes('result') || low.includes('analy')) { promptInput.value = ''; switchTab('analysis'); return; }
-      if (low.includes('flash') || low.includes('card') || low.includes('trick')) { promptInput.value = ''; switchTab('cards'); return; }
-      if (low.includes('quiz') || low.includes('harder') || low.includes('new')) { promptInput.value = ''; buildRound(); switchTab('quiz'); return; }
+    const instr = detectInstruction(typed);
+
+    // Case 1: User already has an active session, no new files, and typed a specific tutor instruction
+    if (activeSess && !pendingFiles.length && (instr.isInstruction || typed.length < 70)) {
+      promptInput.value = '';
+      promptInput.style.height = 'auto';
+      if (instr.low.includes('weak') || instr.low.includes('result')) { switchTab('analysis'); return; }
+      if (instr.low.includes('flash') || instr.low.includes('card')) { switchTab('cards'); return; }
+      if (instr.low.includes('quiz') || instr.low.includes('test') || instr.low.includes('harder')) { buildRound(); switchTab('quiz'); return; }
+      generateTutorResponse(activeSess, typed);
+      switchTab('tutor');
+      return;
     }
 
     const sendBtn = document.getElementById('sendBtn');
     sendBtn.disabled = true;
-    let combined = typed ? typed + '\n' : '';
+    let combined = '';
     let firstTitle = '';
+
+    // Separate short instruction from pasted notes if files are attached
+    const hasFiles = pendingFiles.length > 0;
+    if (!hasFiles && typed) combined = typed + '\n';
 
     try {
       for (const pf of pendingFiles) {
         if (!firstTitle) firstTitle = pf.name.replace(/\.[^.]+$/, '');
         const lower = pf.name.toLowerCase();
-        if (lower.endsWith('.pdf')) {
-          combined += await extractPDF(pf.file);
-        } else if (lower.endsWith('.pptx')) {
-          combined += await extractPPTX(pf.file);
-        } else if (pf.type.startsWith('image/')) {
-          combined += await extractImageOCR(pf.file);
-        } else {
-          combined += await pf.file.text() + '\n';
-        }
+        if (lower.endsWith('.pdf')) combined += await extractPDF(pf.file);
+        else if (lower.endsWith('.pptx')) combined += await extractPPTX(pf.file);
+        else if (pf.type.startsWith('image/')) combined += await extractImageOCR(pf.file);
+        else combined += await pf.file.text() + '\n';
       }
     } catch (err) {
-      setStatus(`Note: ${err.message}. Using any extracted or typed text available.`);
+      setStatus(`Note: ${err.message}.`);
     }
 
     sendBtn.disabled = false;
@@ -1133,21 +1285,27 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     promptInput.value = '';
     promptInput.style.height = 'auto';
 
+    if (!combined.trim() && typed) combined = typed;
     const sess = parseNotes(combined, firstTitle || typed.split('\n')[0].replace(/^#+\s*/, '').slice(0, 36));
     if (sess.items.length < 2) {
-      setStatus('Could not extract enough distinct notes (need at least 2 lines). Try pasting clearer notes or a text-based PDF/PPTX.');
+      setStatus('Need at least 2 lines of notes or a text-based PDF/PPTX/Image.');
       return;
     }
     setStatus('');
     sessions.unshift(sess);
     saveSessions();
-    openSession(sess);
+
+    // If user attached files WITH a specific instruction (e.g., "give me 5 mark answers"), route to Tutor Answers!
+    if (hasFiles && typed && instr.isInstruction) {
+      generateTutorResponse(sess, typed);
+      openSession(sess, 'tutor');
+    } else {
+      openSession(sess, 'quiz');
+    }
   }
 
   document.getElementById('sendBtn').addEventListener('click', handleSend);
-  promptInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
-  });
+  promptInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } });
 
   document.querySelectorAll('[data-sample]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1155,12 +1313,12 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
       const sess = parseNotes(s.text, s.title);
       sessions.unshift(sess);
       saveSessions();
-      openSession(sess);
+      openSession(sess, 'quiz');
     });
   });
 
   /* ==================== SESSION VIEW, QUIZ, ANALYSIS & FLASHCARDS ==================== */
-  function openSession(sess) {
+  function openSession(sess, startTab) {
     activeSess = sess;
     fcMast.clear(); fcRev.clear(); recentKeys = [];
     document.getElementById('homeView').style.display = 'none';
@@ -1169,7 +1327,7 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     document.getElementById('sessMeta').textContent = `${sess.items.length} concepts • ${sess.topics.length} topics • Saved in sidebar`;
     renderSidebarHistory();
     buildRound();
-    switchTab('quiz');
+    switchTab(startTab || 'quiz');
   }
 
   function switchTab(t) {
@@ -1178,6 +1336,7 @@ Power Derivative Rule: d/dx (x^n) = n * x^(n-1).`
     if (t === 'quiz') renderQuiz();
     if (t === 'analysis') renderAnalysis();
     if (t === 'cards') renderCards();
+    if (t === 'tutor') renderTutor();
   }
   document.querySelectorAll('#modeTabs .mode-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
